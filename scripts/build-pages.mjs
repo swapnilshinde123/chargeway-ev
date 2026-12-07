@@ -5,6 +5,7 @@ for(const name of fs.readdirSync('public')){
  let content=fs.readFileSync('public/'+name,'utf8');
  if(name.endsWith('.html')||name.endsWith('.js')){
  content=content.replaceAll('"/','"/chargeway-ev/').replaceAll("'/","'/chargeway-ev/").replaceAll('`/','`/chargeway-ev/');
+ content=content.replaceAll('/chargeway-ev/kWh','/kWh');
  }
  fs.writeFileSync('pages/'+name,content);
 }
