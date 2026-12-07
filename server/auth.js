@@ -1,0 +1,6 @@
+import {Auth} from '@auth/core';
+import Google from '@auth/core/providers/google';
+export const authReady=()=>!!(process.env.AUTH_GOOGLE_ID&&process.env.AUTH_GOOGLE_SECRET&&process.env.AUTH_SECRET&&process.env.APP_URL);
+export function config(){return {secret:process.env.AUTH_SECRET,trustHost:true,basePath:'/api/auth',providers:[Google({clientId:process.env.AUTH_GOOGLE_ID,clientSecret:process.env.AUTH_GOOGLE_SECRET})],session:{strategy:'jwt',maxAge:7*86400},callbacks:{signIn({profile}){return profile?.email_verified===true},jwt({token,account,profile}){if(account&&profile)token.userId='google:'+profile.sub;return token},session({session,token}){if(session.user)session.user.id=token.userId;return session},redirect({url,baseUrl}){const target=new URL(url,baseUrl);return target.origin===new URL(baseUrl).origin?target.href:baseUrl}}};}
+export async function getIdentity(req){if(!authReady())return null;const origin=new URL(process.env.APP_URL).origin;const result=await Auth(new Request(origin+'/api/auth/session',{headers:{cookie:req.headers.get('cookie')||''}}),config());const session=await result.json();return session?.user?.id&&session?.user?.email?session.user:null;}
+export async function authHandler(req){if(!authReady())return Response.json({error:'Google Sign-In is not configured yet.'},{status:503});return Auth(req,config());}

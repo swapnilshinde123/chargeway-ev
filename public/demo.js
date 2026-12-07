@@ -1,0 +1,12 @@
+export const demoStations=[
+{id:'demo-kp',name:'Koregaon Park Green Hub',city:'Pune',state:'Maharashtra',address:'North Main Road, Koregaon Park',lat:18.539,lng:73.893,network:'GreenLoop',initials:'GL',power:120,price:18,wait:0,units:4,status:'Available',connector:'CCS2'},
+{id:'demo-baner',name:'Baner Highway Charge Stop',city:'Pune',state:'Maharashtra',address:'Baner Road, near the highway',lat:18.559,lng:73.781,network:'VoltLane',initials:'VL',power:60,price:16,wait:15,units:3,status:'Limited',connector:'CCS2'},
+{id:'demo-viman',name:'Viman Nagar Electric Park',city:'Pune',state:'Maharashtra',address:'Airport Road, Viman Nagar',lat:18.566,lng:73.916,network:'GreenLoop',initials:'GL',power:22,price:12,wait:0,units:6,status:'Available',connector:'Type 2'},
+{id:'demo-kalyani',name:'Kalyani Nagar Charging Lounge',city:'Pune',state:'Maharashtra',address:'Central Avenue, Kalyani Nagar',lat:18.548,lng:73.905,network:'EverCharge',initials:'EC',power:180,price:22,wait:30,units:2,status:'Limited',connector:'CCS2'},
+{id:'demo-mumbai',name:'Powai Lakeside EV Stop',city:'Mumbai',state:'Maharashtra',address:'Central Avenue, Powai',lat:19.117,lng:72.907,network:'VoltLane',initials:'VL',power:120,price:20,wait:0,units:4,status:'Available',connector:'CCS2'},
+{id:'demo-nashik',name:'Nashik City Green Point',city:'Nashik',state:'Maharashtra',address:'College Road, Nashik',lat:20.004,lng:73.763,network:'EverCharge',initials:'EC',power:60,price:17,wait:10,units:3,status:'Limited',connector:'CCS2'}
+].map(s=>({...s,demo:true,policy:'Demo: free cancellation before the slot starts. This does not reserve a real charger.',phone:null}));
+export const demoVehicles=[{id:'demo-v1',brand:'Tata',model:'Nexon EV',variant:'Demo vehicle',connector:'CCS2',battery:40,color:'#e76c60'},{id:'demo-v2',brand:'MG',model:'ZS EV',variant:'Demo vehicle',connector:'CCS2',battery:50,color:'#52a3ce'}];
+export function dayISO(d=new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(d)}
+export function makeDemoSlots(day,charger){const base=Date.parse(day+'T00:00:00+05:30')/1000;return Array.from({length:32},(_,i)=>{const start=base+(7*60+i*30)*60;return {start,end:start+1800,status:start<=Date.now()/1000?'unavailable':(i+charger)%7===0?'booked':'available'}})}
+export function demoChargers(s){return Array.from({length:s.units},(_,i)=>({id:s.id+'-c'+i,name:'Charger '+String(i+1).padStart(2,'0'),connector:s.connector,power:s.power,price:s.price,status:'operational'}))}

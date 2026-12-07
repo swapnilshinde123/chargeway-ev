@@ -1,0 +1,18 @@
+{
+  "name": "chargeway",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/booking.mjs && python3 tests/concurrency.py && node tests/vercel.mjs",
+    "dev": "node scripts/dev.mjs",
+    "db:migrate": "node scripts/migrate.mjs"
+  },
+  "dependencies": {
+    "@auth/core": "^0.41.3",
+    "@libsql/client": "^0.18.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
