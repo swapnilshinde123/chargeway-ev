@@ -7,6 +7,7 @@ for(const name of fs.readdirSync('public')){
  content=content.replaceAll('"/','"/chargeway-ev/').replaceAll("'/","'/chargeway-ev/").replaceAll('`/','`/chargeway-ev/');
  content=content.replaceAll('/chargeway-ev/kWh','/kWh');
  }
+ if(name.endsWith('.html')) content=content.replaceAll('experience.js','experience.js?v='+Date.now()).replaceAll('experience.css','experience.css?v='+Date.now());
  fs.writeFileSync('pages/'+name,content);
 }
 fs.copyFileSync('pages/index.html','pages/404.html');
