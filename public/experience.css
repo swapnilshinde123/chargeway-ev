@@ -4,3 +4,66 @@
 @media(max-width:720px){.bottom-nav a:nth-child(2){display:flex}.art-mini{display:none}}
 
 .search-panel{grid-template-columns:1fr 1fr 1.3fr 1fr;align-items:end}.search-panel>button{grid-column:1/-1}.search-panel input[type=date]{cursor:pointer;min-width:0}@media(max-width:720px){.search-panel{grid-template-columns:1fr 1fr}.search-panel label:nth-child(2){grid-column:auto;grid-row:auto}.search-panel label:nth-child(3),.search-panel label:nth-child(4){grid-column:1/-1}.search-panel select,.search-panel input{min-height:48px}}
+
+/* Refined ChargeSpot customer interface */
+:root{--ink:#123c2d;--muted:#60756a;--line:#dce8df;background:#fbfdfb}
+.site-header{max-width:none;padding:18px 5%;background:#fff;border-bottom:1px solid #e4ece6;height:82px}
+.site-header .logo{letter-spacing:-.045em;font-size:1.55rem}
+.site-header nav a{padding:10px 0;border-bottom:2px solid transparent}
+.site-header nav a:hover{color:#008853;border-color:#00aa69}
+.login{background:#f0f8f3;border:1px solid #d0e5d8;font-weight:700}
+main{max-width:1480px;padding-top:28px}
+.new-hero{padding:28px 34px 40px;gap:50px;background:linear-gradient(125deg,#f3fbf5,#fff 65%);border:1px solid #e1eee5;border-radius:30px;margin-bottom:28px}
+.new-hero h1{font-size:clamp(3.1rem,5.8vw,5.6rem);letter-spacing:-.065em;max-width:640px}
+.new-hero p{font-size:1.05rem;line-height:1.8;color:#5d7567}
+.new-hero .button{padding:16px 25px;border-radius:13px;box-shadow:0 7px 18px #00a96717}
+.road-art{background:linear-gradient(145deg,#d9f1e3,#edf9f1);border:1px solid #cde6d6;min-height:430px}
+.floating-note{border:1px solid #e4eee7}
+.demo-banner{border-style:solid;border-color:#dce9df;background:white;border-radius:13px;padding:13px 17px}
+.search-panel{padding:22px;gap:16px;border-radius:21px;box-shadow:0 12px 35px #133d2606}
+.search-panel label{color:#375545;font-size:.85rem}
+.search-panel input,.search-panel select{border:1px solid #e1eae3;border-radius:12px;background-color:#f7faf7;min-height:52px}
+.search-panel input:focus,.search-panel select:focus{border-color:#3fbd85;background-color:white;outline:3px solid #00a96715}
+.search-panel>button{border-radius:12px;min-height:50px}
+.city-chips button{border-radius:30px;border-color:#e0e9e2;background:white}
+.results-toolbar{padding:14px 0;border-bottom:1px solid #e3ebe5}
+.station-card-new{border-color:#dfe9e2;padding:23px;border-radius:20px;box-shadow:0 3px 16px #123c2503}
+.station-card-new:hover{border-color:#9bceb0;box-shadow:0 8px 24px #153b2608}
+.station-top h3{font-size:1.08rem;color:#163e2c;font-weight:800}
+.network-symbol{background:#e6f6ed;border:1px solid #c9e7d4;border-radius:15px}
+.station-meta{background:#f6faf7;border:0;border-radius:12px;padding:14px 12px;gap:12px}
+.station-meta small{font-size:.75rem;color:#61796a}
+.station-meta b{font-size:.95rem}
+.station-actions .outline{border-color:#b5dcc4;background:#fff;color:#00834e}
+.map-stage{border-radius:22px;border-color:#d5e6da;box-shadow:0 8px 30px #183d2707}
+.map-label{background:#fff;border:1px solid #dce9e0;padding:14px 16px}
+.map-selected .station-card-new{border-color:#d8e9df}
+.booking-main{border-color:#dce9e0;border-radius:23px}
+.booking-aside{background:#f1f9f4;border-color:#d1e7d9}
+.time-grid button{background:white;border-color:#bfdcc9;font-weight:700}
+.time-grid button:hover:not(:disabled){background:#e8f8ee;border-color:#00a967;color:#007344}
+.time-grid button.selected{background:#00a967;color:white}
+.booking-card{background:white;box-shadow:0 5px 24px #163d2605}
+.account-card{background:linear-gradient(145deg,#e2f6e9,#f3faf5)}
+@media(max-width:720px){
+.site-header{height:70px;padding:14px 5%}
+main{padding-top:14px}
+.new-hero{padding:25px 20px;margin-bottom:20px;border-radius:23px;gap:24px}
+.new-hero h1{font-size:clamp(2.65rem,11vw,3.8rem);line-height:1.08}
+.new-hero p{font-size:.94rem;line-height:1.75}
+.road-art{min-height:250px;border-radius:20px}
+.hero-pills{font-size:.75rem}
+.search-panel{padding:15px;gap:13px;border-radius:18px}
+.search-panel label{font-size:.8rem}
+.search-panel input,.search-panel select{min-height:50px}
+.demo-banner{padding:12px;font-size:.76rem}
+.station-card-new{padding:18px}
+.station-top h3{font-size:1rem}
+.station-meta{padding:12px 10px;gap:8px}
+.station-meta b{font-size:.87rem}
+.station-meta small{font-size:.72rem}
+.station-actions button,.station-actions a{min-height:46px}
+.bottom-nav{box-shadow:0 -5px 22px #123c2506}
+.bottom-nav a{font-size:.69rem}
+.booking-main{border:0}
+}
